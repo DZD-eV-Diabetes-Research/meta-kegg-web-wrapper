@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Optional
 import sys, os
 
 if __name__ == "__main__":
@@ -6,23 +7,28 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.normpath(MODULE_PARENT_DIR))
 
 
-from mekeweserver.config import Config, get_config
+from pydantic import Field
+from mekeweserver.config import Config
 
 from psyplus import YamlSettingsPlus
 
 OUTPUT_FILE = "config.template.yaml"
 
-os.environ["FRONTEND_FILES_DIR"] = "frontend/.output/public"
-yaml_handler = YamlSettingsPlus(Config, OUTPUT_FILE)
 
-yaml_handler.generate_config_file(overwrite_existing=True)
+class TemplateConfig(Config):
+    # Some real defaults depend on the machine that generates the template (hostname, absolute paths).
+    # Document machine independent values instead.
+    SERVER_HOSTNAME: Optional[str] = Field(
+        default="localhost",
+        description=Config.model_fields["SERVER_HOSTNAME"].description,
+        examples=Config.model_fields["SERVER_HOSTNAME"].examples,
+    )
+    FRONTEND_FILES_DIR: str = Field(
+        default="frontend/.output/public",
+        description=Config.model_fields["FRONTEND_FILES_DIR"].description,
+    )
 
-config_file_content = []
-with open(OUTPUT_FILE, "rt") as file:
-    for line in file:
-        if line.startswith('# Default:      "/home/'):
-            config_file_content.append('# Default:      "frontend/.output/public"\n')
-        else:
-            config_file_content.append(line)
-with open(OUTPUT_FILE, "wt") as file:
-    file.write("".join(config_file_content))
+
+yaml_handler = YamlSettingsPlus(TemplateConfig, OUTPUT_FILE)
+
+yaml_handler.generate_config_file(on_exists="overwrite")

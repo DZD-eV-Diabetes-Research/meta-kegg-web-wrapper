@@ -18,7 +18,7 @@ import inspect
 from typing_extensions import Self
 from pydantic import BaseModel, Field, field_serializer, field_validator, create_model
 import uuid
-from enum import Enum
+from enum import Enum, member
 from mekeweserver.config import Config, get_config
 import datetime
 from pathlib import Path, PurePath
@@ -30,17 +30,16 @@ log = get_logger()
 
 
 class MetaKeggPipelineAnalysisMethods(Enum):
-    gene_expression = partial(PipelineAsync.gene_expression)
-    transcript_expression = partial(PipelineAsync.transcript_expression)
-    multiple_inputs = partial(PipelineAsync.multiple_inputs)
-    methylated_genes = partial(PipelineAsync.methylated_genes)
-    mirna_target_genes = partial(PipelineAsync.mirna_target_genes)
-    methylated_and_mirna_target_genes = partial(
-        PipelineAsync.methylated_and_mirna_target_genes
-    )
-    demirs_per_gene = partial(PipelineAsync.demirs_per_gene)
-    dmps_per_gene = partial(PipelineAsync.dmps_per_gene)
-    bulk_rnaseq_mapping = partial(PipelineAsync.bulk_rnaseq_mapping)
+    # enum.member() is required: since Python 3.13 a functools.partial in an Enum body is a method, not a member
+    gene_expression = member(partial(PipelineAsync.gene_expression))
+    transcript_expression = member(partial(PipelineAsync.transcript_expression))
+    multiple_inputs = member(partial(PipelineAsync.multiple_inputs))
+    methylated_genes = member(partial(PipelineAsync.methylated_genes))
+    mirna_target_genes = member(partial(PipelineAsync.mirna_target_genes))
+    methylated_and_mirna_target_genes = member(partial(PipelineAsync.methylated_and_mirna_target_genes))
+    demirs_per_gene = member(partial(PipelineAsync.demirs_per_gene))
+    dmps_per_gene = member(partial(PipelineAsync.dmps_per_gene))
+    bulk_rnaseq_mapping = member(partial(PipelineAsync.bulk_rnaseq_mapping))
 
 
 class MetaKeggPipelineAnalysisMethod(BaseModel):

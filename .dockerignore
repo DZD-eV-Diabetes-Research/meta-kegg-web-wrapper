@@ -8,4 +8,6 @@ frontend/.nuxt
 frontend/.output
 frontend/dist
 frontend/bun.lockb
+frontend/package-lock.json
+frontend/yarn.lock
 backend/tests/testcachedir
