@@ -103,7 +103,7 @@ visit http://localhost:8282/docs to see the OpenAPI Rest Specification
 
 * `git` for downloading the project 
   *  https://www.python.org/downloads/
-* `python` >= v.3.11 for building and running the server
+* `python` >= v.3.13 for building and running the server
   * https://www.python.org/downloads/
 * `bun` for building the Webclient 
   * https://bun.sh/docs/installation
@@ -116,7 +116,7 @@ visit http://localhost:8282/docs to see the OpenAPI Rest Specification
 
 ### Build Server
 
-`python -m pip install -r ./backend/requirements.txt -U`
+`python -m pip install --no-deps -r ./backend/requirements.txt`
 
 There are some mandatory config setting we need to set.
 create a .env file at `backend/mekeweserver/.env`

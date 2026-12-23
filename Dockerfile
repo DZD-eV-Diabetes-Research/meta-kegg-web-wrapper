@@ -1,15 +1,17 @@
 # FRONTEND BUILD STAGE
 
-# frontend not existent atm
-FROM oven/bun AS mekewe-frontend-build
+# keep the bun version in sync with "packageManager" in frontend/package.json
+FROM oven/bun:1.3.14 AS mekewe-frontend-build
 RUN mkdir /frontend_build
 WORKDIR /frontend_build
+# install dependencies exactly as locked in bun.lock first, so this layer is cached when only sources change
+COPY frontend/package.json frontend/bun.lock /frontend_build/
+RUN bun install --frozen-lockfile
 COPY frontend /frontend_build
-RUN bun install &&  bunx nuxi generate
-#RUN npm install && npx nuxi generate
+RUN bunx nuxi generate
 
 # BACKEND BUILD AND RUN STAGE
-FROM python:3.11 AS mekewe-backend
+FROM python:3.13 AS mekewe-backend
 ARG BASEDIR=/opt/mekewe
 ARG MODULENAME=mekeweserver
 ENV DOCKER_MODE=1

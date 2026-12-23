@@ -195,6 +195,6 @@ class Config(BaseSettings):
 
 def get_config() -> Config:
     if Path(yaml_file_path).exists():
-        return YamlSettingsPlus(Config, yaml_file_path).get_config()
+        return YamlSettingsPlus(Config, yaml_file_path).load()
     else:
         return Config()

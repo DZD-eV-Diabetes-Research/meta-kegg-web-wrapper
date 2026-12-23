@@ -9,7 +9,7 @@ The server module for DZDMetaKeggWeb, a system to document the medical history o
 
 metaKEGG pins its dependencies to outdated, vulnerable versions. `./backend/requirements.overrides.txt` overrides these pins, which needs `uv` instead of pip-tools.
 
-`./build_requirement_files.sh` (or without docker: `uv pip compile --python-version 3.11 --override ./backend/requirements.overrides.txt -o ./backend/requirements.txt ./backend/pyproject.toml`)
+`./build_requirement_files.sh` (or without docker: `uv pip compile --python-version 3.13 --override ./backend/requirements.overrides.txt -o ./backend/requirements.txt ./backend/pyproject.toml`)
 
 `python -m pip install --no-deps -r ./backend/requirements.txt`
 
